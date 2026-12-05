@@ -1,0 +1,11 @@
+# AgentWeather - one requirements file, updated as phases move on
+# Install with: uv pip install -r requirements.txt
+requests==2.32.3
+python-dotenv==1.2.4
+pandas==2.2.3
+# Hopsworks [python] extra, matching the backend version:
+# your backend is 5.2.5 (eu-west), so use client 5.2.5.
+# 5.x removed the pyjks/twofish dependency, so it installs
+# on Windows without Microsoft C++ Build Tools.
+# [python] installs pyarrow, which hopsworks.login() needs.
+hopsworks[python]==5.2.5
