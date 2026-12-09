@@ -9,3 +9,5 @@ pandas==2.2.3
 # on Windows without Microsoft C++ Build Tools.
 # [python] installs pyarrow, which hopsworks.login() needs.
 hopsworks[python]==5.2.5
+# Phase 4: scikit-learn model family (RandomForest first).
+scikit-learn==1.5.2
