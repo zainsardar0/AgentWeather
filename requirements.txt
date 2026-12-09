@@ -13,3 +13,8 @@ hopsworks[python]==5.2.5
 scikit-learn==1.5.2
 # Phase 4: SARIMAX time-series model family.
 statsmodels==0.14.6
+# Phase 4: LSTM model family. CPU-only PyTorch from the
+# PyTorch CPU index - the normal PyPI wheel bundles CUDA
+# and is several GB, which we do not need.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
