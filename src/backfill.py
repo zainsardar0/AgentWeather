@@ -1,7 +1,10 @@
 """Phase 3 Step 1 - Backfill: fetch 3 months of hourly Lahore history.
 Run: python src/backfill.py
-Success = prints BACKFILL PASS and writes ~2,184 records to
-data/raw/weather_backfill.jsonl (one per hour, 2026-09-01 to 2026-11-30).
+Success = prints BACKFILL PASS and writes ~2,376 records to
+data/raw/weather_backfill.jsonl (one per hour, 2026-09-01 to 2026-12-08).
+Extended 2026-12-09 from 2026-11-30, to close the Dec 1-8 gap
+once the archive had caught up. Today (Dec 9) is not included -
+that day is still being lived, live ingestion fills it.
 
 Why backfill? We cannot wait 3 months collecting one record per
 hour. Backfill fetches old data in one go, so training can start now.
@@ -43,7 +46,7 @@ ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
 AIR_QUALITY_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 
 START_DATE = "2026-09-01"
-END_DATE = "2026-11-30"
+END_DATE = "2026-12-08"
 OUT_FILE = Path(__file__).resolve().parents[1] / "data" / "raw" / "weather_backfill.jsonl"
 
 WEATHER_HOURLY = (
