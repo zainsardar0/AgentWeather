@@ -11,3 +11,5 @@ pandas==2.2.3
 hopsworks[python]==5.2.5
 # Phase 4: scikit-learn model family (RandomForest first).
 scikit-learn==1.5.2
+# Phase 4: SARIMAX time-series model family.
+statsmodels==0.14.6
