@@ -25,3 +25,6 @@ groq==1.7.0
 
 # Phase 7: Streamlit dashboard.
 streamlit==1.68.0
+
+# Phase 7: SHAP explainability.
+shap==0.54.1
