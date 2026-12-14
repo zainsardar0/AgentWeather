@@ -6,7 +6,7 @@ Phase 3 Step 3 update: reads BOTH raw files and merges them -
 data/raw/weather_backfill.jsonl (3 months, Sep-Nov 2026) and
 data/raw/weather_raw.jsonl (live records from ingest.py).
 Duplicate timestamps are dropped, keeping the last one.
-Expected now: 2,376 backfill (Sep 1-Dec 8) + 1 live = 2,377 rows.
+Expected now: 2,496 backfill (Sep 1-Dec 13) + 1 live = 2,497 rows.
 Time features (hour / day_of_week / month) use Lahore time
 (Asia/Karachi), not UTC, so hour 14 means 2pm in Lahore.
 temp_change_1h is only set when the previous record is
