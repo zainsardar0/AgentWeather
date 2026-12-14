@@ -1,4 +1,5 @@
-"""Phase 5 Steps 2-3 - LangGraph agents: Forecast -> Alert -> Report.
+"""Phase 5 Steps 2-4 - LangGraph agents:
+Forecast -> Alert -> Report -> Drift.
 Run: python src/agents.py
 Success = prints AGENTS PASS and writes outputs/agent_run.json
 
@@ -9,7 +10,8 @@ state is the Forecast Ledger: the forecast, the alerts, and
 a log of every decision each agent made.
 
 Graph in this step:
-  START -> forecast_agent -> alert_agent -> report_agent -> END
+  START -> forecast_agent -> alert_agent -> report_agent
+        -> drift_agent -> END
 
 - Forecast agent: calls make_forecast() from forecast.py
   (selected models: baseline + SARIMAX) and stores the
@@ -28,7 +30,14 @@ Graph in this step:
   summary numbers computed in code and is told to use only
   those numbers - it never invents weather values.
 
-The Drift agent joins this graph in a later step.
+- Drift agent: checks whether the data itself is changing.
+  Drift means recent data looks different from older data,
+  so models trained on the old data may become less accurate
+  (this is what hurt RandomForest in Phase 4). It compares
+  the last 7 days against the previous 23 days for
+  temperature, AQI, and humidity, and flags drift when
+  temperature moves 2 C or more, AQI moves 20% or more, or
+  humidity moves 10 points or more.
 """
 import json
 from pathlib import Path
@@ -37,7 +46,7 @@ from typing import TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from config import GROQ_API_KEY
-from forecast import make_forecast
+from forecast import load_history, make_forecast
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_FILE = ROOT / "outputs" / "agent_run.json"
@@ -47,6 +56,7 @@ class ForecastLedger(TypedDict):
     forecast: dict
     alerts: list
     report: str
+    drift: dict
     ledger: list
 
 
@@ -189,22 +199,71 @@ def report_agent(state):
     return {"report": report, "ledger": log(state, "report", decision)}
 
 
+def drift_agent(state):
+    df = load_history()
+    recent = df.iloc[-168:]          # last 7 days, hourly
+    prior = df.iloc[-720:-168]       # previous 23 days
+
+    checks = []
+    temp_change = recent["temperature_c"].mean() - prior["temperature_c"].mean()
+    checks.append({
+        "variable": "temperature_c",
+        "prior_mean": round(float(prior["temperature_c"].mean()), 1),
+        "recent_mean": round(float(recent["temperature_c"].mean()), 1),
+        "change": round(float(temp_change), 1),
+        "drift": bool(abs(temp_change) >= 2.0),
+    })
+
+    aqi_prior = prior["aqi"].mean()
+    aqi_recent = recent["aqi"].mean()
+    aqi_pct = (aqi_recent - aqi_prior) / aqi_prior * 100
+    checks.append({
+        "variable": "aqi",
+        "prior_mean": round(float(aqi_prior), 1),
+        "recent_mean": round(float(aqi_recent), 1),
+        "change_pct": round(float(aqi_pct), 1),
+        "drift": bool(abs(aqi_pct) >= 20.0),
+    })
+
+    hum_change = recent["humidity_pct"].mean() - prior["humidity_pct"].mean()
+    checks.append({
+        "variable": "humidity_pct",
+        "prior_mean": round(float(prior["humidity_pct"].mean()), 1),
+        "recent_mean": round(float(recent["humidity_pct"].mean()), 1),
+        "change": round(float(hum_change), 1),
+        "drift": bool(abs(hum_change) >= 10.0),
+    })
+
+    drifted = [c["variable"] for c in checks if c["drift"]]
+    drift = {"checks": checks, "drift_detected": bool(drifted),
+             "drifted_variables": drifted}
+    if drifted:
+        decision = ("Drift detected in " + ", ".join(drifted) +
+                    " (last 7 days vs previous 23 days). "
+                    "Consider retraining soon.")
+    else:
+        decision = "No drift detected (last 7 days vs previous 23 days)."
+    return {"drift": drift, "ledger": log(state, "drift", decision)}
+
+
 def build_graph():
     graph = StateGraph(ForecastLedger)
     graph.add_node("forecast_agent", forecast_agent)
     graph.add_node("alert_agent", alert_agent)
     graph.add_node("report_agent", report_agent)
+    graph.add_node("drift_agent", drift_agent)
     graph.add_edge(START, "forecast_agent")
     graph.add_edge("forecast_agent", "alert_agent")
     graph.add_edge("alert_agent", "report_agent")
-    graph.add_edge("report_agent", END)
+    graph.add_edge("report_agent", "drift_agent")
+    graph.add_edge("drift_agent", END)
     return graph.compile()
 
 
 def main():
     app = build_graph()
     result = app.invoke({"forecast": {}, "alerts": [],
-                         "report": "", "ledger": []})
+                         "report": "", "drift": {}, "ledger": []})
 
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT_FILE, "w", encoding="utf-8") as f:
@@ -221,8 +280,13 @@ def main():
         print("  none")
     print("\nWeather Report:")
     print(f"  {result['report']}")
+    print("\nDrift check (last 7 days vs previous 23 days):")
+    for check in result["drift"]["checks"]:
+        flag = "DRIFT" if check["drift"] else "ok"
+        print(f"  {check['variable']}: {check['prior_mean']} -> "
+              f"{check['recent_mean']} [{flag}]")
     print(f"\nSaved agent run to {OUT_FILE}")
-    print("\nResult: AGENTS PASS - Forecast, Alert and Report agents ran")
+    print("\nResult: AGENTS PASS - all 4 agents ran")
     return True
 
 
