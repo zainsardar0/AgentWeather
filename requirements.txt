@@ -22,3 +22,6 @@ torch==2.5.1+cpu
 langgraph==1.3.3
 # Phase 5: Groq LLM for the Weather Report agent.
 groq==1.7.0
+
+# Phase 7: Streamlit dashboard.
+streamlit==1.68.0
