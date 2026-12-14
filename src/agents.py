@@ -1,7 +1,8 @@
-"""Phase 5 Steps 2-4 - LangGraph agents:
-Forecast -> Alert -> Report -> Drift.
+"""Phase 5 Steps 2-4 + Phase 6 Step 1 - LangGraph agents:
+Forecast -> Alert -> Report -> Drift, with ledger logging.
 Run: python src/agents.py
-Success = prints AGENTS PASS and writes outputs/agent_run.json
+Success = prints AGENTS PASS, writes outputs/agent_run.json,
+and appends one line to logs/forecast_ledger.jsonl
 
 What is LangGraph? A library for building agent workflows as
 a graph: each agent is a node (one job), edges decide the
@@ -38,8 +39,18 @@ Graph in this step:
   temperature, AQI, and humidity, and flags drift when
   temperature moves 2 C or more, AQI moves 20% or more, or
   humidity moves 10 points or more.
+
+Phase 6 Step 1 - ledger logging: every run also appends one
+JSON line to logs/forecast_ledger.jsonl (run time, forecast
+summary, alerts, report source, drift result, and every
+agent decision). outputs/agent_run.json only keeps the
+latest run; the ledger log keeps the full history, which is
+what monitoring and the final report measure (alert quality,
+drift frequency, LLM call failures).
 """
 import json
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from typing import TypedDict
 
@@ -50,6 +61,7 @@ from forecast import load_history, make_forecast
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_FILE = ROOT / "outputs" / "agent_run.json"
+LEDGER_FILE = ROOT / "logs" / "forecast_ledger.jsonl"
 
 
 class ForecastLedger(TypedDict):
@@ -260,6 +272,31 @@ def build_graph():
     return graph.compile()
 
 
+def append_ledger_log(result):
+    """Append this run as one JSON line to the ledger log."""
+    records = result["forecast"]["forecast"]
+    report_decision = next(
+        (e["decision"] for e in result["ledger"] if e["agent"] == "report"),
+        "")
+    entry = {
+        "run_at_pkt": datetime.now(ZoneInfo("Asia/Karachi")).isoformat(
+            timespec="seconds"),
+        "forecast_period": (f"{records[0]['time_pkt']} to "
+                            f"{records[-1]['time_pkt']} PKT"),
+        "models_used": result["forecast"]["models_used"],
+        "summary": summarize(records),
+        "alerts": result["alerts"],
+        "report_source": ("groq" if report_decision.startswith(
+            "Wrote report with Groq") else "template"),
+        "drift": result["drift"],
+        "ledger": result["ledger"],
+    }
+    LEDGER_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with open(LEDGER_FILE, "a", encoding="utf-8") as f:
+        f.write(json.dumps(entry) + "\n")
+    return entry
+
+
 def main():
     app = build_graph()
     result = app.invoke({"forecast": {}, "alerts": [],
@@ -285,7 +322,9 @@ def main():
         flag = "DRIFT" if check["drift"] else "ok"
         print(f"  {check['variable']}: {check['prior_mean']} -> "
               f"{check['recent_mean']} [{flag}]")
+    append_ledger_log(result)
     print(f"\nSaved agent run to {OUT_FILE}")
+    print(f"Appended run to ledger log {LEDGER_FILE}")
     print("\nResult: AGENTS PASS - all 4 agents ran")
     return True
 
