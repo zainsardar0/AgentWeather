@@ -1,4 +1,4 @@
-"""Phase 5 Step 2 - LangGraph agents: Forecast -> Alert.
+"""Phase 5 Steps 2-3 - LangGraph agents: Forecast -> Alert -> Report.
 Run: python src/agents.py
 Success = prints AGENTS PASS and writes outputs/agent_run.json
 
@@ -9,7 +9,7 @@ state is the Forecast Ledger: the forecast, the alerts, and
 a log of every decision each agent made.
 
 Graph in this step:
-  START -> forecast_agent -> alert_agent -> END
+  START -> forecast_agent -> alert_agent -> report_agent -> END
 
 - Forecast agent: calls make_forecast() from forecast.py
   (selected models: baseline + SARIMAX) and stores the
@@ -20,8 +20,15 @@ Graph in this step:
   bands (101-150 unhealthy for sensitive groups, 151+
   unhealthy for everyone).
 
-Weather Report and Drift agents join this graph in later
-steps. No LLM is used yet; Groq comes with the Report agent.
+- Report agent: turns the forecast summary and alerts into
+  a short plain-English report using the Groq LLM. If the
+  Groq key is missing or the call fails, it falls back to a
+  fixed template report and logs the failure in the ledger,
+  so the system still produces a report. The LLM only sees
+  summary numbers computed in code and is told to use only
+  those numbers - it never invents weather values.
+
+The Drift agent joins this graph in a later step.
 """
 import json
 from pathlib import Path
@@ -29,6 +36,7 @@ from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
+from config import GROQ_API_KEY
 from forecast import make_forecast
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +46,7 @@ OUT_FILE = ROOT / "outputs" / "agent_run.json"
 class ForecastLedger(TypedDict):
     forecast: dict
     alerts: list
+    report: str
     ledger: list
 
 
@@ -97,19 +106,105 @@ def alert_agent(state):
     return {"alerts": alerts, "ledger": log(state, "alert", decision)}
 
 
+def summarize(records):
+    """Deterministic summary numbers, computed in code."""
+    temps = [r["temperature_c"] for r in records]
+    aqis = [r["aqi"] for r in records]
+    return {
+        "period": f"{records[0]['time_pkt']} to {records[-1]['time_pkt']} PKT",
+        "temp_min_c": round(min(temps), 1),
+        "temp_max_c": round(max(temps), 1),
+        "aqi_avg": round(sum(aqis) / len(aqis)),
+        "aqi_max": round(max(aqis)),
+        "rain_total_mm": round(sum(r["rain_1h_mm"] for r in records), 2),
+        "uv_max": round(max(r["uv_index"] for r in records), 1),
+        "wind_max_ms": round(max(r["wind_speed_ms"] for r in records), 1),
+        "humidity_avg_pct": round(
+            sum(r["humidity_pct"] for r in records) / len(records)),
+    }
+
+
+def template_report(summary, alerts):
+    lines = [
+        f"Lahore weather report, {summary['period']}.",
+        f"Temperature {summary['temp_min_c']} to {summary['temp_max_c']} C, "
+        f"humidity around {summary['humidity_avg_pct']}%.",
+        f"AQI averages {summary['aqi_avg']} and reaches {summary['aqi_max']}.",
+        f"Rain total {summary['rain_total_mm']} mm, "
+        f"UV maximum {summary['uv_max']}, "
+        f"wind up to {summary['wind_max_ms']} m/s.",
+    ]
+    if alerts:
+        lines.append("Alerts: " + " ".join(alerts))
+    else:
+        lines.append("No alerts.")
+    return " ".join(lines)
+
+
+def groq_report(summary, alerts):
+    """Ask Groq to write the report. Raises on any failure."""
+    from groq import Groq
+
+    client = Groq(api_key=GROQ_API_KEY)
+    prompt = (
+        "Write a short weather report for Lahore in plain English, "
+        "4 to 6 sentences, for a general reader. Use ONLY the numbers "
+        "given here, do not invent any values. Mention the alerts "
+        "and give one practical suggestion.\n\n"
+        f"Forecast summary: {json.dumps(summary)}\n"
+        f"Alerts: {json.dumps(alerts)}"
+    )
+    response = client.chat.completions.create(
+        model="openai/gpt-oss-20b",
+        messages=[{"role": "user", "content": prompt}],
+        reasoning_effort="low",
+        max_completion_tokens=1024,
+    )
+    text = response.choices[0].message.content
+    if not text or not text.strip():
+        raise ValueError("Groq returned an empty report")
+    return text.strip()
+
+
+def report_agent(state):
+    records = state["forecast"]["forecast"]
+    summary = summarize(records)
+    alerts = state["alerts"]
+
+    key = (GROQ_API_KEY or "").strip()
+    if not key or "your" in key.lower() or "placeholder" in key.lower():
+        report = template_report(summary, alerts)
+        decision = ("Groq key missing, used template report. "
+                    "Set GROQ_API_KEY in .env for LLM reports.")
+        return {"report": report,
+                "ledger": log(state, "report", decision)}
+
+    try:
+        report = groq_report(summary, alerts)
+        decision = "Wrote report with Groq (openai/gpt-oss-20b)."
+    except Exception as exc:
+        report = template_report(summary, alerts)
+        decision = (f"Groq call failed ({type(exc).__name__}), "
+                    "used template report.")
+    return {"report": report, "ledger": log(state, "report", decision)}
+
+
 def build_graph():
     graph = StateGraph(ForecastLedger)
     graph.add_node("forecast_agent", forecast_agent)
     graph.add_node("alert_agent", alert_agent)
+    graph.add_node("report_agent", report_agent)
     graph.add_edge(START, "forecast_agent")
     graph.add_edge("forecast_agent", "alert_agent")
-    graph.add_edge("alert_agent", END)
+    graph.add_edge("alert_agent", "report_agent")
+    graph.add_edge("report_agent", END)
     return graph.compile()
 
 
 def main():
     app = build_graph()
-    result = app.invoke({"forecast": {}, "alerts": [], "ledger": []})
+    result = app.invoke({"forecast": {}, "alerts": [],
+                         "report": "", "ledger": []})
 
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT_FILE, "w", encoding="utf-8") as f:
@@ -124,8 +219,10 @@ def main():
             print(f"  - {alert}")
     else:
         print("  none")
+    print("\nWeather Report:")
+    print(f"  {result['report']}")
     print(f"\nSaved agent run to {OUT_FILE}")
-    print("\nResult: AGENTS PASS - Forecast and Alert agents ran")
+    print("\nResult: AGENTS PASS - Forecast, Alert and Report agents ran")
     return True
 
 
