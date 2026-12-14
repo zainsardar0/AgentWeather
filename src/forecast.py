@@ -82,15 +82,21 @@ def forecast_target(df, target, model_name):
     raise ValueError(f"No forecast method implemented for model: {model_name}")
 
 
-def main():
+def make_forecast():
+    """Produce the next-24h forecast and return it as a dict.
+
+    Also writes outputs/forecast_24h.json. LangGraph agents
+    call this function; running the file directly calls main().
+    Returns None if the input files are missing.
+    """
     if not RAW_FILE.exists():
         print("FAIL: no backfill file yet:", RAW_FILE)
         print("Run python src/backfill.py first.")
-        return False
+        return None
     if not SELECTION_FILE.exists():
         print("FAIL: no model selection file yet:", SELECTION_FILE)
         print("Run python src/model_selection.py first.")
-        return False
+        return None
 
     df = load_history()
     selection = json.loads(SELECTION_FILE.read_text(encoding="utf-8"))
@@ -124,16 +130,23 @@ def main():
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT_FILE, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2)
+    return output
 
-    temps = forecasts["temperature_c"]
-    aqis = forecasts["aqi"]
+
+def main():
+    output = make_forecast()
+    if output is None:
+        return False
+    records = output["forecast"]
+    temps = [r["temperature_c"] for r in records]
+    aqis = [r["aqi"] for r in records]
     print(f"\nForecast for {records[0]['time_pkt']} to "
           f"{records[-1]['time_pkt']} PKT")
     print(f"Temperature: {min(temps):.1f} to {max(temps):.1f} C")
     print(f"AQI: average {sum(aqis) / len(aqis):.0f}, "
           f"maximum {max(aqis):.0f}")
-    print(f"Rain total: {sum(forecasts['rain_1h_mm']):.2f} mm")
-    print(f"UV maximum: {max(forecasts['uv_index']):.1f}")
+    print(f"Rain total: {sum(r['rain_1h_mm'] for r in records):.2f} mm")
+    print(f"UV maximum: {max(r['uv_index'] for r in records):.1f}")
     print(f"\nSaved forecast to {OUT_FILE}")
     print("\nResult: FORECAST PASS - next 24h forecast produced")
     return True
