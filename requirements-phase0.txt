@@ -1,6 +1,0 @@
-# AgentWeather - Phase 0 only
-# Install with: uv pip install -r requirements-phase0.txt
-# Or: pip install -r requirements-phase0.txt
-requests==2.32.3
-python-dotenv==1.2.4
-pandas==2.2.3
