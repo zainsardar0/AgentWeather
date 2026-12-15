@@ -6,6 +6,8 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-dashboard-red)
 ![Groq](https://img.shields.io/badge/Groq-LLM-purple)
 
+**🔴 Live dashboard:** https://agentweather-lr.streamlit.app — updated daily by GitHub Actions (hourly ingestion + daily forecast).
+
 An end-to-end forecasting system for **Lahore, Pakistan** (31.5204, 74.3587) that predicts the next 24 hours of **AQI, temperature (°C), precipitation (mm), humidity (%), UV Index, and wind speed (m/s)** — with four LangGraph agents (Forecast, Alert, Weather Report, Drift) sharing a Forecast Ledger, a Hopsworks Feature Store + Model Registry, SHAP explanations, and a Streamlit dashboard.
 
 ## 🤔 Why
