@@ -1,0 +1,33 @@
+name: Daily forecast
+
+on:
+  schedule:
+    - cron: "0 20 * * *"   # 01:00 PKT next day (UTC+5)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install forecast dependencies
+        run: pip install requests==2.32.3 python-dotenv==1.2.4 pandas==2.2.3 statsmodels==0.14.6 langgraph==1.3.3 groq==1.7.0
+      - name: Refresh history (Open-Meteo, no key needed)
+        run: python src/backfill.py
+      - name: Run Forecast, Alert, Report and Drift agents
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python src/agents.py
+      - name: Commit forecast output for the dashboard
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f outputs/agent_run.json outputs/forecast_24h.json logs/forecast_ledger.jsonl
+          git diff --cached --quiet || git commit -m "Daily forecast: agent run"
+          git push

@@ -35,7 +35,7 @@ UV Index DOES come from the air-quality API, so backfilled
 records have a real uv_index (unlike live 2.5/weather records).
 """
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -47,7 +47,7 @@ ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
 AIR_QUALITY_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 
 START_DATE = "2026-09-01"
-END_DATE = "2026-12-13"
+END_DATE = (datetime.now(ZoneInfo(TIMEZONE)).date() - timedelta(days=1)).isoformat()  # yesterday, PKT
 OUT_FILE = Path(__file__).resolve().parents[1] / "data" / "raw" / "weather_backfill.jsonl"
 
 WEATHER_HOURLY = (
@@ -119,6 +119,11 @@ def main():
                 "co": a["carbon_monoxide"][i],
             },
         })
+
+    # Archive can lag: drop trailing hours with no temperature/AQI yet.
+    while records and (records[-1]["openweather"]["temperature_c"] is None
+                       or records[-1]["aqicn"]["aqi"] is None):
+        records.pop()
 
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT_FILE, "w", encoding="utf-8") as f:
