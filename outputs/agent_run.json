@@ -1,7 +1,7 @@
 {
   "forecast": {
     "city": "Lahore",
-    "generated_from_last_record_utc": "2026-12-21 18:00:00+00:00",
+    "generated_from_last_record_utc": "2026-12-22 18:00:00+00:00",
     "horizon_hours": 24,
     "models_used": {
       "temperature_c": "baseline",
@@ -13,249 +13,248 @@
     },
     "forecast": [
       {
-        "time_pkt": "2026-12-22 00:00",
-        "temperature_c": 12.5,
-        "humidity_pct": 84.0,
-        "wind_speed_ms": 1.2,
-        "rain_1h_mm": 0.0,
-        "uv_index": 0.0,
-        "aqi": 178.7
-      },
-      {
-        "time_pkt": "2026-12-22 01:00",
-        "temperature_c": 13.3,
-        "humidity_pct": 83.0,
-        "wind_speed_ms": 1.13,
-        "rain_1h_mm": 0.0,
-        "uv_index": 0.0,
-        "aqi": 178.42
-      },
-      {
-        "time_pkt": "2026-12-22 02:00",
-        "temperature_c": 12.6,
-        "humidity_pct": 89.0,
-        "wind_speed_ms": 1.13,
-        "rain_1h_mm": 0.01,
-        "uv_index": 0.0,
-        "aqi": 178.38
-      },
-      {
-        "time_pkt": "2026-12-22 03:00",
-        "temperature_c": 12.5,
-        "humidity_pct": 91.0,
-        "wind_speed_ms": 1.24,
-        "rain_1h_mm": 0.01,
-        "uv_index": 0.0,
-        "aqi": 178.17
-      },
-      {
-        "time_pkt": "2026-12-22 04:00",
-        "temperature_c": 12.3,
+        "time_pkt": "2026-12-23 00:00",
+        "temperature_c": 13.0,
         "humidity_pct": 92.0,
-        "wind_speed_ms": 1.28,
+        "wind_speed_ms": 1.06,
         "rain_1h_mm": 0.0,
         "uv_index": 0.0,
-        "aqi": 177.88
+        "aqi": 187.91
       },
       {
-        "time_pkt": "2026-12-22 05:00",
-        "temperature_c": 12.2,
-        "humidity_pct": 88.0,
-        "wind_speed_ms": 1.1,
+        "time_pkt": "2026-12-23 01:00",
+        "temperature_c": 12.9,
+        "humidity_pct": 92.0,
+        "wind_speed_ms": 1.04,
         "rain_1h_mm": 0.0,
         "uv_index": 0.0,
-        "aqi": 177.63
+        "aqi": 187.61
       },
       {
-        "time_pkt": "2026-12-22 06:00",
-        "temperature_c": 12.6,
-        "humidity_pct": 83.0,
-        "wind_speed_ms": 1.11,
+        "time_pkt": "2026-12-23 02:00",
+        "temperature_c": 12.4,
+        "humidity_pct": 93.0,
+        "wind_speed_ms": 1.04,
         "rain_1h_mm": 0.0,
         "uv_index": 0.0,
-        "aqi": 177.4
+        "aqi": 187.43
       },
       {
-        "time_pkt": "2026-12-22 07:00",
-        "temperature_c": 12.8,
-        "humidity_pct": 81.0,
+        "time_pkt": "2026-12-23 03:00",
+        "temperature_c": 12.1,
+        "humidity_pct": 94.0,
+        "wind_speed_ms": 1.16,
+        "rain_1h_mm": 0.0,
+        "uv_index": 0.0,
+        "aqi": 187.1
+      },
+      {
+        "time_pkt": "2026-12-23 04:00",
+        "temperature_c": 12.0,
+        "humidity_pct": 95.0,
+        "wind_speed_ms": 1.24,
+        "rain_1h_mm": 0.0,
+        "uv_index": 0.0,
+        "aqi": 186.7
+      },
+      {
+        "time_pkt": "2026-12-23 05:00",
+        "temperature_c": 11.7,
+        "humidity_pct": 97.0,
+        "wind_speed_ms": 1.07,
+        "rain_1h_mm": 0.0,
+        "uv_index": 0.0,
+        "aqi": 186.43
+      },
+      {
+        "time_pkt": "2026-12-23 06:00",
+        "temperature_c": 11.0,
+        "humidity_pct": 98.0,
+        "wind_speed_ms": 1.07,
+        "rain_1h_mm": 0.0,
+        "uv_index": 0.0,
+        "aqi": 186.17
+      },
+      {
+        "time_pkt": "2026-12-23 07:00",
+        "temperature_c": 10.8,
+        "humidity_pct": 98.0,
         "wind_speed_ms": 1.01,
         "rain_1h_mm": 0.0,
         "uv_index": 0.0,
-        "aqi": 177.17
+        "aqi": 185.91
       },
       {
-        "time_pkt": "2026-12-22 08:00",
-        "temperature_c": 13.1,
-        "humidity_pct": 79.0,
+        "time_pkt": "2026-12-23 08:00",
+        "temperature_c": 11.5,
+        "humidity_pct": 97.0,
         "wind_speed_ms": 1.12,
         "rain_1h_mm": 0.0,
-        "uv_index": 0.25,
-        "aqi": 176.88
+        "uv_index": 0.1,
+        "aqi": 185.61
       },
       {
-        "time_pkt": "2026-12-22 09:00",
-        "temperature_c": 14.3,
-        "humidity_pct": 78.0,
+        "time_pkt": "2026-12-23 09:00",
+        "temperature_c": 13.2,
+        "humidity_pct": 91.0,
         "wind_speed_ms": 0.8,
         "rain_1h_mm": 0.0,
-        "uv_index": 0.85,
-        "aqi": 176.5
+        "uv_index": 0.35,
+        "aqi": 185.31
       },
       {
-        "time_pkt": "2026-12-22 10:00",
-        "temperature_c": 16.1,
-        "humidity_pct": 73.0,
-        "wind_speed_ms": 0.7,
+        "time_pkt": "2026-12-23 10:00",
+        "temperature_c": 15.0,
+        "humidity_pct": 84.0,
+        "wind_speed_ms": 0.69,
+        "rain_1h_mm": 0.0,
+        "uv_index": 1.0,
+        "aqi": 185.06
+      },
+      {
+        "time_pkt": "2026-12-23 11:00",
+        "temperature_c": 17.1,
+        "humidity_pct": 76.0,
+        "wind_speed_ms": 0.86,
         "rain_1h_mm": 0.0,
         "uv_index": 1.65,
-        "aqi": 176.27
+        "aqi": 184.82
       },
       {
-        "time_pkt": "2026-12-22 11:00",
-        "temperature_c": 17.9,
-        "humidity_pct": 68.0,
-        "wind_speed_ms": 0.88,
+        "time_pkt": "2026-12-23 12:00",
+        "temperature_c": 18.2,
+        "humidity_pct": 72.0,
+        "wind_speed_ms": 0.98,
         "rain_1h_mm": 0.0,
-        "uv_index": 2.15,
-        "aqi": 176.05
+        "uv_index": 1.85,
+        "aqi": 184.8
       },
       {
-        "time_pkt": "2026-12-22 12:00",
-        "temperature_c": 19.2,
-        "humidity_pct": 63.0,
-        "wind_speed_ms": 0.99,
-        "rain_1h_mm": 0.0,
-        "uv_index": 2.3,
-        "aqi": 176.09
-      },
-      {
-        "time_pkt": "2026-12-22 13:00",
-        "temperature_c": 19.9,
-        "humidity_pct": 61.0,
+        "time_pkt": "2026-12-23 13:00",
+        "temperature_c": 19.1,
+        "humidity_pct": 70.0,
         "wind_speed_ms": 1.06,
         "rain_1h_mm": 0.0,
-        "uv_index": 1.9,
-        "aqi": 175.92
+        "uv_index": 1.6,
+        "aqi": 184.6
       },
       {
-        "time_pkt": "2026-12-22 14:00",
-        "temperature_c": 20.1,
-        "humidity_pct": 60.0,
-        "wind_speed_ms": 1.1,
+        "time_pkt": "2026-12-23 14:00",
+        "temperature_c": 19.4,
+        "humidity_pct": 68.0,
+        "wind_speed_ms": 1.12,
         "rain_1h_mm": 0.0,
-        "uv_index": 1.25,
-        "aqi": 175.95
+        "uv_index": 1.05,
+        "aqi": 184.67
       },
       {
-        "time_pkt": "2026-12-22 15:00",
-        "temperature_c": 19.7,
-        "humidity_pct": 60.0,
+        "time_pkt": "2026-12-23 15:00",
+        "temperature_c": 19.3,
+        "humidity_pct": 67.0,
         "wind_speed_ms": 1.22,
         "rain_1h_mm": 0.0,
-        "uv_index": 0.55,
-        "aqi": 175.8
+        "uv_index": 0.5,
+        "aqi": 184.48
       },
       {
-        "time_pkt": "2026-12-22 16:00",
+        "time_pkt": "2026-12-23 16:00",
         "temperature_c": 18.7,
-        "humidity_pct": 64.0,
-        "wind_speed_ms": 0.97,
+        "humidity_pct": 71.0,
+        "wind_speed_ms": 0.98,
         "rain_1h_mm": 0.0,
         "uv_index": 0.15,
-        "aqi": 175.88
+        "aqi": 184.59
       },
       {
-        "time_pkt": "2026-12-22 17:00",
+        "time_pkt": "2026-12-23 17:00",
         "temperature_c": 17.8,
-        "humidity_pct": 69.0,
+        "humidity_pct": 76.0,
         "wind_speed_ms": 1.06,
         "rain_1h_mm": 0.0,
         "uv_index": 0.0,
-        "aqi": 175.92
+        "aqi": 184.66
       },
       {
-        "time_pkt": "2026-12-22 18:00",
-        "temperature_c": 16.5,
-        "humidity_pct": 72.0,
+        "time_pkt": "2026-12-23 18:00",
+        "temperature_c": 16.8,
+        "humidity_pct": 79.0,
         "wind_speed_ms": 1.2,
         "rain_1h_mm": 0.0,
         "uv_index": 0.0,
-        "aqi": 175.88
+        "aqi": 184.49
       },
       {
-        "time_pkt": "2026-12-22 19:00",
-        "temperature_c": 15.5,
-        "humidity_pct": 80.0,
+        "time_pkt": "2026-12-23 19:00",
+        "temperature_c": 16.1,
+        "humidity_pct": 82.0,
         "wind_speed_ms": 1.21,
         "rain_1h_mm": 0.0,
         "uv_index": 0.0,
-        "aqi": 175.84
+        "aqi": 184.49
       },
       {
-        "time_pkt": "2026-12-22 20:00",
-        "temperature_c": 14.9,
-        "humidity_pct": 83.0,
+        "time_pkt": "2026-12-23 20:00",
+        "temperature_c": 15.2,
+        "humidity_pct": 85.0,
         "wind_speed_ms": 1.17,
         "rain_1h_mm": 0.0,
         "uv_index": 0.0,
-        "aqi": 175.65
+        "aqi": 184.37
       },
       {
-        "time_pkt": "2026-12-22 21:00",
-        "temperature_c": 14.4,
-        "humidity_pct": 86.0,
-        "wind_speed_ms": 1.17,
-        "rain_1h_mm": 0.0,
-        "uv_index": 0.0,
-        "aqi": 175.43
-      },
-      {
-        "time_pkt": "2026-12-22 22:00",
-        "temperature_c": 13.9,
+        "time_pkt": "2026-12-23 21:00",
+        "temperature_c": 14.3,
         "humidity_pct": 87.0,
-        "wind_speed_ms": 1.05,
+        "wind_speed_ms": 1.16,
         "rain_1h_mm": 0.0,
         "uv_index": 0.0,
-        "aqi": 174.99
+        "aqi": 184.3
       },
       {
-        "time_pkt": "2026-12-22 23:00",
-        "temperature_c": 13.5,
+        "time_pkt": "2026-12-23 22:00",
+        "temperature_c": 13.8,
+        "humidity_pct": 88.0,
+        "wind_speed_ms": 1.04,
+        "rain_1h_mm": 0.0,
+        "uv_index": 0.0,
+        "aqi": 184.05
+      },
+      {
+        "time_pkt": "2026-12-23 23:00",
+        "temperature_c": 13.3,
         "humidity_pct": 90.0,
         "wind_speed_ms": 0.94,
         "rain_1h_mm": 0.0,
         "uv_index": 0.0,
-        "aqi": 174.76
+        "aqi": 184.07
       }
     ]
   },
   "alerts": [
-    "UNHEALTHY AIR: AQI reaches 179 (151+ is unhealthy for everyone).",
-    "RAIN: 0.0 mm expected in 24h."
+    "UNHEALTHY AIR: AQI reaches 188 (151+ is unhealthy for everyone)."
   ],
-  "report": "Today in Lahore, temperatures will swing from a low of 12.2\u202f\u00b0C to a high of 20.1\u202f\u00b0C. The air quality index averages 177, with a maximum of 179, so the air is unhealthy for everyone. Light rain is expected, with a total of 0.02\u202fmm for the day. The UV index peaks at 2.3 and wind speeds can reach 1.3\u202fm/s. An alert has been issued for unhealthy air, and another for the expected 0.0\u202fmm of rain in the next 24\u202fhours. To protect yourself, keep indoors and use an air purifier or wear a mask when outside.",
+  "report": "Today in Lahore, temperatures will range from a low of 10.8\u202f\u00b0C to a high of 19.4\u202f\u00b0C. The air quality index averages 185, with a maximum of 188, so the day is classified as unhealthy for everyone. There will be no rain, and the UV index tops out at 1.9. Wind speeds will be light, with a maximum of 1.2\u202fm/s, and humidity will average about 85\u202f%. Because of the unhealthy air, it is best to limit outdoor exercise and keep windows closed.",
   "drift": {
     "checks": [
       {
         "variable": "temperature_c",
-        "prior_mean": 15.9,
-        "recent_mean": 13.1,
-        "change": -2.8,
+        "prior_mean": 15.7,
+        "recent_mean": 13.5,
+        "change": -2.2,
         "drift": true
       },
       {
         "variable": "aqi",
-        "prior_mean": 212.4,
-        "recent_mean": 182.9,
-        "change_pct": -13.9,
+        "prior_mean": 208.7,
+        "recent_mean": 184.9,
+        "change_pct": -11.4,
         "drift": false
       },
       {
         "variable": "humidity_pct",
-        "prior_mean": 75.8,
-        "recent_mean": 75.3,
-        "change": -0.5,
+        "prior_mean": 76.2,
+        "recent_mean": 76.6,
+        "change": 0.4,
         "drift": false
       }
     ],
@@ -267,11 +266,11 @@
   "ledger": [
     {
       "agent": "forecast",
-      "decision": "Produced 24h forecast for 2026-12-22 00:00 to 2026-12-22 23:00 PKT using temperature_c=baseline, humidity_pct=baseline, wind_speed_ms=sarimax, rain_1h_mm=sarimax, uv_index=baseline, aqi=sarimax"
+      "decision": "Produced 24h forecast for 2026-12-23 00:00 to 2026-12-23 23:00 PKT using temperature_c=baseline, humidity_pct=baseline, wind_speed_ms=sarimax, rain_1h_mm=sarimax, uv_index=baseline, aqi=sarimax"
     },
     {
       "agent": "alert",
-      "decision": "Raised 2 alert(s)."
+      "decision": "Raised 1 alert(s)."
     },
     {
       "agent": "report",
