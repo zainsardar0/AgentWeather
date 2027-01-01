@@ -1,6 +1,6 @@
 {
   "city": "Lahore",
-  "generated_from_last_record_utc": "2026-12-30 18:00:00+00:00",
+  "generated_from_last_record_utc": "2026-12-31 18:00:00+00:00",
   "horizon_hours": 24,
   "models_used": {
     "temperature_c": "baseline",
@@ -12,220 +12,220 @@
   },
   "forecast": [
     {
-      "time_pkt": "2026-12-31 00:00",
-      "temperature_c": 8.1,
-      "humidity_pct": 78.0,
-      "wind_speed_ms": 1.39,
+      "time_pkt": "2027-01-01 00:00",
+      "temperature_c": 10.5,
+      "humidity_pct": 73.0,
+      "wind_speed_ms": 0.65,
       "rain_1h_mm": 0.0,
       "uv_index": 0.0,
-      "aqi": 163.31
+      "aqi": 166.02
     },
     {
-      "time_pkt": "2026-12-31 01:00",
-      "temperature_c": 8.1,
-      "humidity_pct": 77.0,
-      "wind_speed_ms": 1.35,
-      "rain_1h_mm": 0.0,
-      "uv_index": 0.0,
-      "aqi": 162.8
-    },
-    {
-      "time_pkt": "2026-12-31 02:00",
-      "temperature_c": 7.9,
+      "time_pkt": "2027-01-01 01:00",
+      "temperature_c": 9.5,
       "humidity_pct": 76.0,
-      "wind_speed_ms": 1.32,
+      "wind_speed_ms": 0.76,
       "rain_1h_mm": 0.0,
       "uv_index": 0.0,
-      "aqi": 162.33
+      "aqi": 165.55
     },
     {
-      "time_pkt": "2026-12-31 03:00",
-      "temperature_c": 7.4,
-      "humidity_pct": 77.0,
-      "wind_speed_ms": 1.37,
-      "rain_1h_mm": 0.0,
-      "uv_index": 0.0,
-      "aqi": 161.81
-    },
-    {
-      "time_pkt": "2026-12-31 04:00",
-      "temperature_c": 7.0,
-      "humidity_pct": 76.0,
-      "wind_speed_ms": 1.33,
-      "rain_1h_mm": 0.0,
-      "uv_index": 0.0,
-      "aqi": 160.93
-    },
-    {
-      "time_pkt": "2026-12-31 05:00",
-      "temperature_c": 6.9,
-      "humidity_pct": 77.0,
-      "wind_speed_ms": 1.27,
-      "rain_1h_mm": 0.0,
-      "uv_index": 0.0,
-      "aqi": 160.46
-    },
-    {
-      "time_pkt": "2026-12-31 06:00",
-      "temperature_c": 6.3,
+      "time_pkt": "2027-01-01 02:00",
+      "temperature_c": 9.4,
       "humidity_pct": 75.0,
-      "wind_speed_ms": 1.19,
+      "wind_speed_ms": 0.84,
       "rain_1h_mm": 0.0,
       "uv_index": 0.0,
-      "aqi": 160.07
+      "aqi": 165.07
     },
     {
-      "time_pkt": "2026-12-31 07:00",
-      "temperature_c": 6.0,
-      "humidity_pct": 69.0,
-      "wind_speed_ms": 1.13,
+      "time_pkt": "2027-01-01 03:00",
+      "temperature_c": 8.0,
+      "humidity_pct": 79.0,
+      "wind_speed_ms": 0.98,
       "rain_1h_mm": 0.0,
       "uv_index": 0.0,
-      "aqi": 159.77
+      "aqi": 165.02
     },
     {
-      "time_pkt": "2026-12-31 08:00",
+      "time_pkt": "2027-01-01 04:00",
+      "temperature_c": 7.5,
+      "humidity_pct": 81.0,
+      "wind_speed_ms": 1.02,
+      "rain_1h_mm": 0.0,
+      "uv_index": 0.0,
+      "aqi": 164.6
+    },
+    {
+      "time_pkt": "2027-01-01 05:00",
+      "temperature_c": 7.4,
+      "humidity_pct": 85.0,
+      "wind_speed_ms": 1.0,
+      "rain_1h_mm": 0.0,
+      "uv_index": 0.0,
+      "aqi": 164.54
+    },
+    {
+      "time_pkt": "2027-01-01 06:00",
       "temperature_c": 6.7,
-      "humidity_pct": 63.0,
-      "wind_speed_ms": 1.29,
-      "rain_1h_mm": 0.0,
-      "uv_index": 0.25,
-      "aqi": 159.02
-    },
-    {
-      "time_pkt": "2026-12-31 09:00",
-      "temperature_c": 8.4,
-      "humidity_pct": 62.0,
-      "wind_speed_ms": 0.99,
-      "rain_1h_mm": 0.0,
-      "uv_index": 0.85,
-      "aqi": 158.63
-    },
-    {
-      "time_pkt": "2026-12-31 10:00",
-      "temperature_c": 10.4,
-      "humidity_pct": 57.0,
-      "wind_speed_ms": 0.9,
-      "rain_1h_mm": 0.0,
-      "uv_index": 1.65,
-      "aqi": 157.85
-    },
-    {
-      "time_pkt": "2026-12-31 11:00",
-      "temperature_c": 12.1,
-      "humidity_pct": 56.0,
-      "wind_speed_ms": 1.05,
-      "rain_1h_mm": 0.0,
-      "uv_index": 2.25,
-      "aqi": 157.43
-    },
-    {
-      "time_pkt": "2026-12-31 12:00",
-      "temperature_c": 13.4,
-      "humidity_pct": 54.0,
-      "wind_speed_ms": 1.17,
-      "rain_1h_mm": 0.0,
-      "uv_index": 2.4,
-      "aqi": 157.46
-    },
-    {
-      "time_pkt": "2026-12-31 13:00",
-      "temperature_c": 14.1,
-      "humidity_pct": 54.0,
-      "wind_speed_ms": 1.22,
-      "rain_1h_mm": 0.0,
-      "uv_index": 2.05,
-      "aqi": 157.45
-    },
-    {
-      "time_pkt": "2026-12-31 14:00",
-      "temperature_c": 14.7,
-      "humidity_pct": 53.0,
-      "wind_speed_ms": 1.31,
-      "rain_1h_mm": 0.0,
-      "uv_index": 1.4,
-      "aqi": 157.4
-    },
-    {
-      "time_pkt": "2026-12-31 15:00",
-      "temperature_c": 14.7,
-      "humidity_pct": 54.0,
-      "wind_speed_ms": 1.37,
-      "rain_1h_mm": 0.0,
-      "uv_index": 0.7,
-      "aqi": 157.74
-    },
-    {
-      "time_pkt": "2026-12-31 16:00",
-      "temperature_c": 14.0,
-      "humidity_pct": 61.0,
-      "wind_speed_ms": 1.09,
-      "rain_1h_mm": 0.0,
-      "uv_index": 0.2,
-      "aqi": 157.65
-    },
-    {
-      "time_pkt": "2026-12-31 17:00",
-      "temperature_c": 12.6,
-      "humidity_pct": 68.0,
-      "wind_speed_ms": 1.07,
+      "humidity_pct": 86.0,
+      "wind_speed_ms": 0.95,
       "rain_1h_mm": 0.0,
       "uv_index": 0.0,
-      "aqi": 157.55
+      "aqi": 164.46
     },
     {
-      "time_pkt": "2026-12-31 18:00",
-      "temperature_c": 11.5,
-      "humidity_pct": 70.0,
-      "wind_speed_ms": 1.1,
-      "rain_1h_mm": 0.0,
-      "uv_index": 0.0,
-      "aqi": 157.9
-    },
-    {
-      "time_pkt": "2026-12-31 19:00",
-      "temperature_c": 10.8,
-      "humidity_pct": 72.0,
-      "wind_speed_ms": 1.06,
-      "rain_1h_mm": 0.0,
-      "uv_index": 0.0,
-      "aqi": 157.84
-    },
-    {
-      "time_pkt": "2026-12-31 20:00",
-      "temperature_c": 10.4,
-      "humidity_pct": 74.0,
-      "wind_speed_ms": 1.11,
-      "rain_1h_mm": 0.0,
-      "uv_index": 0.0,
-      "aqi": 157.39
-    },
-    {
-      "time_pkt": "2026-12-31 21:00",
-      "temperature_c": 10.0,
-      "humidity_pct": 74.0,
-      "wind_speed_ms": 1.1,
-      "rain_1h_mm": 0.0,
-      "uv_index": 0.0,
-      "aqi": 157.34
-    },
-    {
-      "time_pkt": "2026-12-31 22:00",
-      "temperature_c": 10.3,
-      "humidity_pct": 73.0,
-      "wind_speed_ms": 1.04,
-      "rain_1h_mm": 0.0,
-      "uv_index": 0.0,
-      "aqi": 156.88
-    },
-    {
-      "time_pkt": "2026-12-31 23:00",
-      "temperature_c": 10.3,
-      "humidity_pct": 73.0,
+      "time_pkt": "2027-01-01 07:00",
+      "temperature_c": 6.4,
+      "humidity_pct": 87.0,
       "wind_speed_ms": 0.92,
       "rain_1h_mm": 0.0,
       "uv_index": 0.0,
-      "aqi": 156.87
+      "aqi": 164.36
+    },
+    {
+      "time_pkt": "2027-01-01 08:00",
+      "temperature_c": 7.2,
+      "humidity_pct": 87.0,
+      "wind_speed_ms": 1.11,
+      "rain_1h_mm": 0.0,
+      "uv_index": 0.25,
+      "aqi": 164.32
+    },
+    {
+      "time_pkt": "2027-01-01 09:00",
+      "temperature_c": 9.0,
+      "humidity_pct": 83.0,
+      "wind_speed_ms": 0.84,
+      "rain_1h_mm": 0.0,
+      "uv_index": 0.85,
+      "aqi": 164.24
+    },
+    {
+      "time_pkt": "2027-01-01 10:00",
+      "temperature_c": 11.2,
+      "humidity_pct": 73.0,
+      "wind_speed_ms": 0.78,
+      "rain_1h_mm": 0.0,
+      "uv_index": 1.7,
+      "aqi": 164.63
+    },
+    {
+      "time_pkt": "2027-01-01 11:00",
+      "temperature_c": 13.8,
+      "humidity_pct": 63.0,
+      "wind_speed_ms": 0.96,
+      "rain_1h_mm": 0.0,
+      "uv_index": 2.4,
+      "aqi": 164.55
+    },
+    {
+      "time_pkt": "2027-01-01 12:00",
+      "temperature_c": 15.3,
+      "humidity_pct": 56.0,
+      "wind_speed_ms": 1.09,
+      "rain_1h_mm": 0.0,
+      "uv_index": 2.6,
+      "aqi": 164.4
+    },
+    {
+      "time_pkt": "2027-01-01 13:00",
+      "temperature_c": 16.3,
+      "humidity_pct": 53.0,
+      "wind_speed_ms": 1.15,
+      "rain_1h_mm": 0.0,
+      "uv_index": 2.2,
+      "aqi": 164.27
+    },
+    {
+      "time_pkt": "2027-01-01 14:00",
+      "temperature_c": 16.6,
+      "humidity_pct": 52.0,
+      "wind_speed_ms": 1.26,
+      "rain_1h_mm": 0.0,
+      "uv_index": 1.5,
+      "aqi": 164.55
+    },
+    {
+      "time_pkt": "2027-01-01 15:00",
+      "temperature_c": 16.5,
+      "humidity_pct": 53.0,
+      "wind_speed_ms": 1.31,
+      "rain_1h_mm": 0.0,
+      "uv_index": 0.75,
+      "aqi": 164.37
+    },
+    {
+      "time_pkt": "2027-01-01 16:00",
+      "temperature_c": 15.7,
+      "humidity_pct": 61.0,
+      "wind_speed_ms": 1.05,
+      "rain_1h_mm": 0.0,
+      "uv_index": 0.25,
+      "aqi": 164.25
+    },
+    {
+      "time_pkt": "2027-01-01 17:00",
+      "temperature_c": 14.0,
+      "humidity_pct": 66.0,
+      "wind_speed_ms": 1.05,
+      "rain_1h_mm": 0.0,
+      "uv_index": 0.0,
+      "aqi": 164.14
+    },
+    {
+      "time_pkt": "2027-01-01 18:00",
+      "temperature_c": 12.9,
+      "humidity_pct": 65.0,
+      "wind_speed_ms": 1.1,
+      "rain_1h_mm": 0.0,
+      "uv_index": 0.0,
+      "aqi": 163.95
+    },
+    {
+      "time_pkt": "2027-01-01 19:00",
+      "temperature_c": 12.1,
+      "humidity_pct": 66.0,
+      "wind_speed_ms": 1.06,
+      "rain_1h_mm": 0.0,
+      "uv_index": 0.0,
+      "aqi": 163.83
+    },
+    {
+      "time_pkt": "2027-01-01 20:00",
+      "temperature_c": 11.5,
+      "humidity_pct": 68.0,
+      "wind_speed_ms": 1.09,
+      "rain_1h_mm": 0.0,
+      "uv_index": 0.0,
+      "aqi": 163.76
+    },
+    {
+      "time_pkt": "2027-01-01 21:00",
+      "temperature_c": 10.7,
+      "humidity_pct": 72.0,
+      "wind_speed_ms": 1.07,
+      "rain_1h_mm": 0.0,
+      "uv_index": 0.0,
+      "aqi": 164.04
+    },
+    {
+      "time_pkt": "2027-01-01 22:00",
+      "temperature_c": 10.0,
+      "humidity_pct": 75.0,
+      "wind_speed_ms": 1.01,
+      "rain_1h_mm": 0.0,
+      "uv_index": 0.0,
+      "aqi": 164.8
+    },
+    {
+      "time_pkt": "2027-01-01 23:00",
+      "temperature_c": 9.9,
+      "humidity_pct": 76.0,
+      "wind_speed_ms": 0.88,
+      "rain_1h_mm": 0.0,
+      "uv_index": 0.0,
+      "aqi": 165.49
     }
   ]
 }
